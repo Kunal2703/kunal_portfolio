@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="dg" viewBox="0 0 840 262" width="840" height="262" role="img" aria-label="Three row events for product 101 collapse into one queue row; an event from an untracked table is skipped." xmlns="http://www.w3.org/2000/svg"><style>
+/* Diagram sheets: hand-drawn CDC diagrams. Sheets stay white in both themes, like the rest of the post. */
+
+.dg text { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+.dg .d-canvas { fill: #ffffff; }
+.dg .d-dot { fill: #e4e8ef; }
+.dg .d-box { stroke: currentColor; stroke-width: 1.5; }
+.dg .d-k-db { color: #2f62d0; } .dg .d-k-db .d-box { fill: #ebf2ff; }
+.dg .d-k-stream { color: #b0690a; } .dg .d-k-stream .d-box { fill: #fff4e2; }
+.dg .d-k-compute { color: #1f7f55; } .dg .d-k-compute .d-box { fill: #e9f6ef; }
+.dg .d-k-queue { color: #6447c2; } .dg .d-k-queue .d-box { fill: #f2edfc; }
+.dg .d-k-search { color: #0f7c87; } .dg .d-k-search .d-box { fill: #e4f4f6; }
+.dg .d-k-neutral { color: #667085; } .dg .d-k-neutral .d-box { fill: #f6f7f9; }
+.dg .d-k-good { color: #188038; } .dg .d-k-good .d-box { fill: #e9f6ef; stroke-width: 2; }
+.dg .d-k-bad { color: #c5221f; } .dg .d-k-bad .d-box { fill: #fdecec; }
+.dg .d-ic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dg .d-ic .d-ic-bg { fill: #ffffff; }
+.dg .d-ic-txt { fill: currentColor; stroke: none; font: 700 11px "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.dg .d-zone { fill: none; stroke: #8a94a6; stroke-width: 1.2; stroke-dasharray: 7 5; opacity: 0.8; }
+.dg .d-t-zone { fill: #5b6576; font: 500 10px "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.dg .d-t-title { fill: #1b2330; font: 600 13.5px "IBM Plex Sans", Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.dg .d-t-title.d-sm { font-size: 12.5px; }
+.dg .d-t-sub { fill: #5b6576; font: 10.5px "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.dg .d-t-mono { fill: #1b2330; font: 500 11px "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.dg .d-t-lbl { fill: #5b6576; font: 500 11.5px "IBM Plex Sans", Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.dg .d-t-lbl.d-acc { fill: #2f62d0; } .dg .d-t-lbl.d-warn { fill: #c4460c; } .dg .d-t-lbl.d-good { fill: #188038; }
+.dg .d-edge { fill: none; stroke: #2a3342; stroke-width: 1.6; opacity: 0.85; }
+.dg .d-edge.d-accent { stroke: #2f62d0; opacity: 1; }
+.dg .d-edge.d-warn { stroke: #c4460c; opacity: 1; }
+.dg .d-edge.d-good { stroke: #188038; opacity: 1; }
+.dg .d-ah { fill: #2a3342; } .dg .d-ahw { fill: #c4460c; } .dg .d-ahg { fill: #188038; }
+.dg .d-badge { fill: #1b2330; transition: fill 0.2s; }
+.dg .d-t-badge { fill: #ffffff; font: 700 11px "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.dg .d-step.d-on .d-badge { fill: #0b7f86; }
+.dg .d-step.d-dim { opacity: 0.25; }
+.dg .d-tag { fill: #ffffff; stroke: #8a94a6; stroke-width: 1; }
+.dg .d-t-tag { fill: #5b6576; font: 600 9.5px "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+.dg .d-xmark line { stroke: #c4460c; stroke-width: 2.4; stroke-linecap: round; }
+.dg .d-rule { stroke: #d3d9e2; stroke-width: 1.2; }
+.dg .d-hl { fill: #f2edfc; stroke: #6447c2; stroke-width: 1; }
+.dg .d-g-gcp { fill: #ffffff; stroke: #4285f4; stroke-width: 1.5; }
+.dg .d-g-region { fill: #f8f9fa; stroke: #9aa0a6; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.dg .d-g-gke { fill: #eef4fe; stroke: #4285f4; stroke-width: 1.2; }
+.dg .d-g-ns { fill: #ffffff; stroke: #326ce5; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.dg .d-g-aws { fill: #ffffff; stroke: #232f3e; stroke-width: 1.5; }
+.dg .d-g-awsregion { fill: #ffffff; stroke: #00a4a6; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.dg .d-g-title { fill: #1b2330; font: 600 12.5px "IBM Plex Sans", Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.dg .d-card { fill: #ffffff; stroke: #b9c2cf; stroke-width: 1.3; }
+.dg .d-tag2 { fill: #ffffff; stroke: #8a94a6; stroke-width: 1; }
+.dg .d-edge.d-thin { stroke-width: 1.2; opacity: 0.5; }
+</style><defs><pattern id="grid-dd" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="d-dot" cx="1" cy="1" r="1"/></pattern><marker id="ah-dd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="d-ah" d="M0,0.8 L10,5 L0,9.2 z"/></marker><marker id="ahw-dd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="d-ahw" d="M0,0.8 L10,5 L0,9.2 z"/></marker><marker id="ahg-dd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path class="d-ahg" d="M0,0.8 L10,5 L0,9.2 z"/></marker></defs><rect x="0" y="0" width="840" height="262" class="d-canvas"/><rect x="0" y="0" width="840" height="262" fill="url(#grid-dd)"/><g class="d-k-stream"><rect class="d-box" x="20" y="22" width="200" height="42" rx="6"/></g><text class="d-t-mono" x="34" y="40">wp_posts</text><text class="d-t-sub" x="34" y="55">ID 101 · UPDATE</text><path class="d-edge" d="M220,43 C270,43 270,140 318,140" marker-end="url(#ah-dd)"/><g class="d-k-stream"><rect class="d-box" x="20" y="76" width="200" height="42" rx="6"/></g><text class="d-t-mono" x="34" y="94">wp_postmeta</text><text class="d-t-sub" x="34" y="109">post 101 · _price</text><path class="d-edge" d="M220,97 C270,97 270,140 318,140" marker-end="url(#ah-dd)"/><g class="d-k-stream"><rect class="d-box" x="20" y="130" width="200" height="42" rx="6"/></g><text class="d-t-mono" x="34" y="148">wp_postmeta</text><text class="d-t-sub" x="34" y="163">post 101 · _stock</text><path class="d-edge" d="M220,151 C270,151 270,140 318,140" marker-end="url(#ah-dd)"/><g class="d-k-neutral"><rect class="d-box" x="20" y="184" width="200" height="42" rx="6" stroke-dasharray="5 4"/></g><text class="d-t-mono" x="34" y="202">wp_options</text><text class="d-t-sub" x="34" y="217">cron · UPDATE</text><path class="d-edge d-warn" d="M220,205 C290,205 330,230 370,236" stroke-dasharray="5 4" marker-end="url(#ahw-dd)"/><text class="d-t-lbl d-warn" x="380" y="240" text-anchor="start">not tracked → skipped</text><g class="d-k-compute"><rect class="d-box" x="320" y="90" width="140" height="100" rx="7"/><image href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzc3NkFCIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UHl0aG9uPC90aXRsZT48cGF0aCBkPSJNMTQuMjUuMThsLjkuMi43My4yNi41OS4zLjQ1LjMyLjM0LjM0LjI1LjM0LjE2LjMzLjEuMy4wNC4yNi4wMi4yLS4wMS4xM1Y4LjVsLS4wNS42My0uMTMuNTUtLjIxLjQ2LS4yNi4zOC0uMy4zMS0uMzMuMjUtLjM1LjE5LS4zNS4xNC0uMzMuMS0uMy4wNy0uMjYuMDQtLjIxLjAySDguNzdsLS42OS4wNS0uNTkuMTQtLjUuMjItLjQxLjI3LS4zMy4zMi0uMjcuMzUtLjIuMzYtLjE1LjM3LS4xLjM1LS4wNy4zMi0uMDQuMjctLjAyLjIxdjMuMDZIMy4xN2wtLjIxLS4wMy0uMjgtLjA3LS4zMi0uMTItLjM1LS4xOC0uMzYtLjI2LS4zNi0uMzYtLjM1LS40Ni0uMzItLjU5LS4yOC0uNzMtLjIxLS44OC0uMTQtMS4wNS0uMDUtMS4yMy4wNi0xLjIyLjE2LTEuMDQuMjQtLjg3LjMyLS43MS4zNi0uNTcuNC0uNDQuNDItLjMzLjQyLS4yNC40LS4xNi4zNi0uMS4zMi0uMDUuMjQtLjAxaC4xNmwuMDYuMDFoOC4xNnYtLjgzSDYuMThsLS4wMS0yLjc1LS4wMi0uMzcuMDUtLjM0LjExLS4zMS4xNy0uMjguMjUtLjI2LjMxLS4yMy4zOC0uMi40NC0uMTguNTEtLjE1LjU4LS4xMi42NC0uMS43MS0uMDYuNzctLjA0Ljg0LS4wMiAxLjI3LjA1em0tNi4zIDEuOThsLS4yMy4zMy0uMDguNDEuMDguNDEuMjMuMzQuMzMuMjIuNDEuMDkuNDEtLjA5LjMzLS4yMi4yMy0uMzQuMDgtLjQxLS4wOC0uNDEtLjIzLS4zMy0uMzMtLjIyLS40MS0uMDktLjQxLjA5em0xMy4wOSAzLjk1bC4yOC4wNi4zMi4xMi4zNS4xOC4zNi4yNy4zNi4zNS4zNS40Ny4zMi41OS4yOC43My4yMS44OC4xNCAxLjA0LjA1IDEuMjMtLjA2IDEuMjMtLjE2IDEuMDQtLjI0Ljg2LS4zMi43MS0uMzYuNTctLjQuNDUtLjQyLjMzLS40Mi4yNC0uNC4xNi0uMzYuMDktLjMyLjA1LS4yNC4wMi0uMTYtLjAxaC04LjIydi44Mmg1Ljg0bC4wMSAyLjc2LjAyLjM2LS4wNS4zNC0uMTEuMzEtLjE3LjI5LS4yNS4yNS0uMzEuMjQtLjM4LjItLjQ0LjE3LS41MS4xNS0uNTguMTMtLjY0LjA5LS43MS4wNy0uNzcuMDQtLjg0LjAxLTEuMjctLjA0LTEuMDctLjE0LS45LS4yLS43My0uMjUtLjU5LS4zLS40NS0uMzMtLjM0LS4zNC0uMjUtLjM0LS4xNi0uMzMtLjEtLjMtLjA0LS4yNS0uMDItLjIuMDEtLjEzdi01LjM0bC4wNS0uNjQuMTMtLjU0LjIxLS40Ni4yNi0uMzguMy0uMzIuMzMtLjI0LjM1LS4yLjM1LS4xNC4zMy0uMS4zLS4wNi4yNi0uMDQuMjEtLjAyLjEzLS4wMWg1Ljg0bC42OS0uMDUuNTktLjE0LjUtLjIxLjQxLS4yOC4zMy0uMzIuMjctLjM1LjItLjM2LjE1LS4zNi4xLS4zNS4wNy0uMzIuMDQtLjI4LjAyLS4yMVY2LjA3aDIuMDlsLjE0LjAxem0tNi40NyAxNC4yNWwtLjIzLjMzLS4wOC40MS4wOC40MS4yMy4zMy4zMy4yMy40MS4wOC40MS0uMDguMzMtLjIzLjIzLS4zMy4wOC0uNDEtLjA4LS40MS0uMjMtLjMzLS4zMy0uMjMtLjQxLS4wOC0uNDEuMDh6Ii8+PC9zdmc+" x="372.0" y="104.0" width="36" height="36"/><text class="d-t-title" x="390.0" y="162" text-anchor="middle">Consumer</text><text class="d-t-sub" x="390.0" y="180" text-anchor="middle">map row → object</text></g><g class="d-k-queue"><rect class="d-box" x="560" y="70" width="260" height="110" rx="6"/></g><text class="d-t-zone" x="572" y="90">index_queue</text><text class="d-t-sub" x="572" y="116">object_type</text><text class="d-t-sub" x="670" y="116">object_id</text><text class="d-t-sub" x="760" y="116">seq</text><line class="d-rule" x1="560" y1="124" x2="820" y2="124"/><rect class="d-hl" x="564" y="130" width="252" height="22" rx="4"/><text class="d-t-mono" x="572" y="145">post</text><text class="d-t-mono" x="670" y="145">101</text><text class="d-t-mono" x="760" y="145">3</text><text class="d-t-sub" x="572" y="170">one row, however many changes</text><path class="d-edge" d="M460,140 L558,140" marker-end="url(#ah-dd)"/><text class="d-t-lbl" x="509" y="132" text-anchor="middle">upsert</text></svg>
