@@ -314,6 +314,6 @@ export const mysqlOpensearchCdc: LocalPost = {
     coverImage: img('architecture.svg'),
     publishedAt: '2026-12-07',
     readTime: 18,
-    tags: ['mysql', 'cdc', 'maxwell', 'kafka', 'opensearch', 'elasticpress', 'woocommerce', 'kubernetes', 'gcp', 'aws'],
+    tags: ['wordpress', 'mysql', 'cdc', 'opensearch', 'elasticpress', 'woocommerce', 'maxwell', 'kafka', 'kubernetes', 'gcp', 'aws'],
     html,
 }
