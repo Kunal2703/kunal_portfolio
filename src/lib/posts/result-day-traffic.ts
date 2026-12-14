@@ -33,11 +33,11 @@ const html = `
   <li>A <strong>Network Load Balancer</strong> passes traffic into the cluster.</li>
   <li>The <strong>Ingress-NGINX controller</strong> routes each request to the right Kubernetes Service.</li>
   <li>The <strong>Service</strong> spreads requests across ready app pods, scaled by a CPU and memory based Horizontal Pod Autoscaler.</li>
-  <li>The app talks to the data layer: <strong>Amazon RDS</strong> for writes and a <strong>read replica</strong> for reads, <strong>Redis</strong> for the backend cache and as the <strong>Celery</strong> broker, <strong>Solr</strong> for sessions, <strong>Elasticsearch</strong> for the search index, and <strong>Amazon S3</strong> and <strong>NFS</strong> for assets.</li>
+  <li>The app talks to the data layer: <strong>Amazon RDS</strong> for writes and a <strong>read replica</strong> for reads, <strong>Redis</strong> for the backend cache and as the <strong>Celery</strong> broker, <strong>Elasticsearch</strong> for the search index, and <strong>Amazon S3</strong> for static assets.</li>
 </ol>
 
 <figure>
-  <img src="${img('request-flow.png')}" alt="Architecture: users resolve through Route 53, reach Akamai CDN, then a Network Load Balancer in an AWS Region, then Ingress-NGINX, a Service and app pods with an HPA inside an Amazon EKS cluster, plus Celery workers. The app uses Amazon RDS and a read replica, Redis, Apache Solr, Elasticsearch, Amazon S3 and NFS. Prometheus with Grafana, Elastic APM and logs observe every layer." loading="lazy" />
+  <img src="${img('request-flow.png')}" alt="Architecture: users resolve through Route 53, reach Akamai CDN, then a Network Load Balancer in an AWS Region, then Ingress-NGINX, a Service and app pods with an HPA inside an Amazon EKS cluster, plus Celery workers. The app uses Amazon RDS and a read replica, Redis, Elasticsearch and Amazon S3. Prometheus with Grafana, Elastic APM and logs observe every layer." loading="lazy" />
   <figcaption>Figure 2. The request path: (1) DNS, (2) edge, (3) NLB, (4) Ingress-NGINX, (5) Service and pods, (6) data layer.</figcaption>
 </figure>
 
