@@ -8,6 +8,7 @@
  * Order here is the order shown in the blog grid (newest first).
  */
 
+import { resultDayTraffic } from './result-day-traffic'
 import { mysqlOpensearchCdc } from './mysql-opensearch-cdc'
 import { gcpAwsHaVpn } from './gcp-aws-ha-vpn'
 import { mariadbCloudsql57Bridge } from './mariadb-cloudsql-57-bridge'
@@ -21,6 +22,7 @@ import type { LocalPost } from './types'
 export type { LocalPost }
 
 export const localPosts: LocalPost[] = [
+    resultDayTraffic, // 2026-12-15
     mysqlOpensearchCdc, // 2026-12-07
     gcpAwsHaVpn, // 2026-11-24
     mariadbCloudsql57Bridge, // 2026-08-26
