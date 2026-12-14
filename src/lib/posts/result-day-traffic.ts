@@ -186,7 +186,7 @@ web    &lt;none&gt;      212d</code></pre>
 
 export const resultDayTraffic: LocalPost = {
     slug: 'handling-5-lakh-live-users-on-result-day',
-    title: 'Result Day at Scale: Handling 5 Lakh+ Live Users',
+    title: 'Event Day at Scale: Handling 5 Lakh+ Live Users',
     subtitle:
         'A board exam result day brought twice the traffic we had planned for. How production load testing, Grafana and Elastic APM found the issues early, and how the same playbook gave a zero-error Black Friday.',
     brief:
