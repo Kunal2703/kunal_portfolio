@@ -3,7 +3,7 @@ import { asset, type LocalPost } from './types'
 const img = asset('result-day-traffic')
 
 const html = `
-<p>On 23 April 2026 at 4:00 PM, the UP Board Class 10 and Class 12 results went live, and a huge share of India's students went online to check them in the same few minutes. I led the infrastructure side of this event. In 2.9 years of DevOps work I've managed many high-traffic events, but this was the first time I handled traffic at this scale.</p>
+<p>A big results event went live, and within minutes 5 lakh+ users were on the site at the same time. I led and managed the infrastructure for this event, from pre-event testing to the live day. I've managed many high-traffic events in my DevOps journey, but this was the first time I handled traffic at this scale.</p>
 
 <p>This post covers how we tested production before the event, what Grafana and Elastic APM showed us, the two issues we fixed, and how the same approach gave us a zero-error Black Friday.</p>
 
@@ -12,15 +12,15 @@ const html = `
   <tbody><tr><td>5 lakh+</td><td>about 2×</td><td>3.2M</td><td>2–3× expected traffic</td><td>0 errors</td></tr></tbody>
 </table>
 
-<h2>Why result day is different</h2>
+<h2>Why an event day is different</h2>
 
-<p>Most traffic growth is gradual, and you see it coming in your dashboards weeks ahead. Board exam results are the opposite. The date and time are announced, every student and parent refreshes the page at the same moment, and traffic goes from normal to its peak in a few minutes.</p>
+<p>Most traffic growth is gradual, and you see it coming in your dashboards weeks ahead. A results event is the opposite. The release time is announced, every user refreshes the page at the same moment, and traffic goes from normal to its peak in a few minutes.</p>
 
 <p>There is no warm-up. Autoscalers react in minutes, but the spike arrives in seconds. Anything slightly wrong in production fails at the same moment for everyone.</p>
 
 <figure>
   <img src="${img('ga-realtime.png')}" alt="A Google Analytics 4 realtime overview showing 500,000+ users in the last 30 minutes, with a per-minute bar chart that climbs steeply, peaks, then slowly declines." loading="lazy" />
-  <figcaption>Figure 1. Google Analytics realtime a few minutes after 4:00 PM. An approximate recreation, not a real screenshot. We had planned for roughly half of this traffic.</figcaption>
+  <figcaption>Figure 1. Google Analytics realtime a few minutes after the event went live. An approximate recreation, not a real screenshot. We had planned for roughly half of this traffic.</figcaption>
 </figure>
 
 <h2>The request flow on AWS</h2>
@@ -54,7 +54,7 @@ const html = `
 
 <blockquote><strong>Testing in production safely.</strong> Run tests in agreed low-traffic windows, ramp up gradually rather than jumping straight to 3×, keep a kill switch on the load generator, and have someone watching real-user error rates the whole time. The goal is to find limits, not to cause an outage.</blockquote>
 
-<p>The first round was not clean. Production had issues that normal traffic never exposed, and two of them needed fixing before result day.</p>
+<p>The first round was not clean. Production had issues that normal traffic never exposed, and two of them needed fixing before the event.</p>
 
 <h2>Issue 1: 404s from NGINX under load</h2>
 
@@ -133,29 +133,29 @@ web    &lt;none&gt;      212d</code></pre>
 
 <h2>Event day</h2>
 
-<p>By result day, the platform had passed repeated tests at 2–3× the traffic we expected. Our plan was based on the biggest traffic we had ever seen. The real traffic turned out to be about double that plan.</p>
+<p>By the event day, the platform had passed repeated tests at 2–3× the traffic we expected. Our plan was based on the biggest traffic we had ever seen. The real traffic turned out to be about double that plan.</p>
 
 <ul>
   <li><strong>Days before:</strong> final load test, changes frozen, capacity raised: higher HPA minimums, bigger EKS node groups, RDS scaled up, Akamai cache rules checked.</li>
   <li><strong>Morning:</strong> dashboards checked, alert thresholds tightened, on-call and escalation paths confirmed, runbook shared.</li>
-  <li><strong>3:30 PM:</strong> war room open, with Grafana, Elastic APM and GA realtime on screen.</li>
-  <li><strong>4:00 PM:</strong> results go live and traffic rises almost vertically.</li>
+  <li><strong>Before go-live:</strong> war room open, with Grafana, Elastic APM and GA realtime on screen.</li>
+  <li><strong>Go-live:</strong> the event goes live and traffic rises almost vertically.</li>
   <li><strong>Peak:</strong> 5 lakh+ real-time users, about twice what we had planned for. We added capacity live as traffic went past the plan.</li>
   <li><strong>Evening:</strong> traffic tapered off and systems stayed stable.</li>
 </ul>
 
 <figure>
-  <img src="${img('grafana-result-day.png')}" alt="Grafana result day overview from 15:30 to 18:00: requests jump at 16:00 to about 24 thousand per second, web pods scale to about 800 and EKS nodes to about 275, a short 5xx and p95 latency spike lasts around 10 minutes, then everything settles." loading="lazy" />
-  <figcaption>Figure 10. Result day in Grafana. Traffic jumps at 16:00, pods and nodes scale out, and a short error window closes as capacity catches up. Illustrative, approximate data.</figcaption>
+  <img src="${img('grafana-result-day.png')}" alt="Grafana event day overview: requests jump at go-live to about 24 thousand per second, web pods scale to about 800 and EKS nodes to about 275, a short 5xx and p95 latency spike lasts around 10 minutes, then everything settles." loading="lazy" />
+  <figcaption>Figure 10. The event day in Grafana. Traffic jumps at go-live, pods and nodes scale out, and a short error window closes as capacity catches up. Illustrative, approximate data.</figcaption>
 </figure>
 
 <p>There was minimal downtime: a short window when traffic reached about double what we had planned for, and we recovered by scaling out on the spot. For a spike that size, which nobody had predicted, that's the result I'm proudest of. Without the pre-event testing, the 404 crash loop and the connection timeouts would have hit at the worst possible moment.</p>
 
-<blockquote>The work that saved result day happened in the weeks before it.</blockquote>
+<blockquote>The work that saved the event day happened in the weeks before it.</blockquote>
 
 <h2>Black Friday: same playbook, zero errors</h2>
 
-<p>Every event I manage teaches me something. For Black Friday, we took the lessons from result day and acted on them early: we load tested production, made the changes it needed and scaled up before the sale started.</p>
+<p>Every event I manage teaches me something. For Black Friday, we took the lessons from that event and acted on them early: we load tested production, made the changes it needed and scaled up before the sale started.</p>
 
 <p>Because of those precautions, Black Friday ran smoothly with zero errors.</p>
 
@@ -175,22 +175,22 @@ web    &lt;none&gt;      212d</code></pre>
 
 <h2>What I took away</h2>
 
-<p>A result day isn't won at 4:00 PM. It's won in the weeks before, by finding every way production can break and fixing each one while there's still time. The two issues that mattered most only appeared under real load. No code review would have caught them.</p>
+<p>An event day isn't won at go-live. It's won in the weeks before, by finding every way production can break and fixing each one while there's still time. The two issues that mattered most only appeared under real load. No code review would have caught them.</p>
 
-<p>I also learned that I genuinely enjoy these days: the war room, the live graphs, watching a platform you've prepared take a load nobody predicted. After 2.9 years of DevOps and many events, result day 2026 is the one I'm proudest of, and Black Friday showed the playbook works.</p>
+<p>I also learned that I genuinely enjoy these days: the war room, the live graphs, watching a platform you've prepared take a load nobody predicted. Across my DevOps journey and many events, this is the one I'm proudest of, and Black Friday showed the playbook works.</p>
 
 <hr />
 
-<p>Headline numbers are from result day on 23 April 2026 and are approximate: 500,000+ users in a 30-minute window, 3.2 million sessions, and about twice the traffic we had planned for. The Google Analytics, Grafana and Elastic APM figures are recreations with illustrative values, not real screenshots. Icons are from AWS Architecture Icons, the Kubernetes community icon set and Simple Icons.</p>
+<p>Headline numbers are from the event day and are approximate: 500,000+ users in a 30-minute window, 3.2 million sessions, and about twice the traffic we had planned for. The Google Analytics, Grafana and Elastic APM figures are recreations with illustrative values, not real screenshots. Icons are from AWS Architecture Icons, the Kubernetes community icon set and Simple Icons.</p>
 `
 
 export const resultDayTraffic: LocalPost = {
     slug: 'handling-5-lakh-live-users-on-result-day',
     title: 'Event Day at Scale: Handling 5 Lakh+ Live Users',
     subtitle:
-        'A board exam result day brought twice the traffic we had planned for. How production load testing, Grafana and Elastic APM found the issues early, and how the same playbook gave a zero-error Black Friday.',
+        'A big results event brought twice the traffic we had planned for. How production load testing, Grafana and Elastic APM found the issues early, and how the same playbook gave a zero-error Black Friday.',
     brief:
-        'Board exam results went live at 4:00 PM and traffic hit 5 lakh+ real-time users, about twice the plan. Load testing production at 2–3× surfaced NGINX 404s from liveness restarts and RDS connection timeouts before the day, and the same playbook ran Black Friday with zero errors.',
+        'A big results event went live and traffic hit 5 lakh+ real-time users, about twice the plan. Load testing production at 2–3× surfaced NGINX 404s from liveness restarts and RDS connection timeouts before the day, and the same playbook ran Black Friday with zero errors.',
     coverImage: img('request-flow.png'),
     publishedAt: '2026-12-15',
     readTime: 12,
