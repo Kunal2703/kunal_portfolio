@@ -32,12 +32,12 @@ const html = `
   <li><strong>Akamai CDN</strong> serves cached pages and static files from the edge and forwards everything else to AWS.</li>
   <li>A <strong>Network Load Balancer</strong> passes traffic into the cluster.</li>
   <li>The <strong>Ingress-NGINX controller</strong> routes each request to the right Kubernetes Service.</li>
-  <li>The <strong>Service</strong> spreads requests across ready app pods, scaled by a CPU and memory based Horizontal Pod Autoscaler.</li>
+  <li>The <strong>Service</strong> spreads requests across ready NGINX and app pods, scaled by a CPU and memory based Horizontal Pod Autoscaler.</li>
   <li>The app talks to the data layer: <strong>Amazon RDS</strong> for writes and a <strong>read replica</strong> for reads, <strong>Redis</strong> for the backend cache and as the <strong>Celery</strong> broker, <strong>Elasticsearch</strong> for the search index, and <strong>Amazon S3</strong> for static assets.</li>
 </ol>
 
 <figure>
-  <img src="${img('request-flow.png')}" alt="Architecture: users resolve through Route 53, reach Akamai CDN, then a Network Load Balancer in an AWS Region, then Ingress-NGINX, a Service and app pods with an HPA inside an Amazon EKS cluster, plus Celery workers. The app uses Amazon RDS and a read replica, Redis, Elasticsearch and Amazon S3. Prometheus with Grafana, Elastic APM and logs observe every layer." loading="lazy" />
+  <img src="${img('request-flow.png')}" alt="Architecture: users resolve through Route 53, reach Akamai CDN, then a Network Load Balancer in an AWS Region, then Ingress-NGINX, a Service, and NGINX and app pods with an HPA inside an Amazon EKS cluster, plus Celery workers. The app uses Amazon RDS and a read replica, Redis, Elasticsearch and Amazon S3. Prometheus with Grafana, Elastic APM and logs observe every layer." loading="lazy" />
   <figcaption>Figure 2. The request path: (1) DNS, (2) edge, (3) NLB, (4) Ingress-NGINX, (5) Service and pods, (6) data layer.</figcaption>
 </figure>
 
@@ -58,7 +58,7 @@ const html = `
 
 <h2>Issue 1: 404s from NGINX under load</h2>
 
-<p>About 20 minutes into the first load test, as traffic approached 3×, Grafana lit up. A share of requests started returning <code>404</code>, pod restarts started climbing, and the ready endpoints of the <code>web</code> Service kept dropping to zero. Not every page broke: only the pages served by those restarting pods. Users on those pages got a plain NGINX 404.</p>
+<p>About 20 minutes into the first load test, as traffic approached 3×, Grafana lit up. A share of requests started returning <code>404</code>. The app pods were fine: it was the <strong>NGINX pods</strong> in front of them that kept getting restarted, again and again, and the ready endpoints of the <code>nginx</code> Service kept dropping to zero. Not every page broke: only the pages served through those restarting NGINX pods. Users on those pages got a plain NGINX 404.</p>
 
 <figure>
   <img src="${img('nginx-404.png')}" alt="A plain NGINX error page reading 404 Not Found, nginx/1.24.0." loading="lazy" />
@@ -66,30 +66,30 @@ const html = `
 </figure>
 
 <figure>
-  <img src="${img('grafana-ingress-before.png')}" alt="Grafana dashboard for load test 1: 404 rate peaks around 4 to 5 percent, ready endpoints for the web service repeatedly fall to zero, pod CPU sits at its limit and container restarts climb to over a hundred." loading="lazy" />
-  <figcaption>Figure 5. Grafana during load test #1. As CPU hits its limit, restarts climb, ready endpoints fall to 0, and 404s peak at around 2–5% of all traffic. Illustrative, approximate data.</figcaption>
+  <img src="${img('grafana-ingress-before.png')}" alt="Grafana dashboard for load test 1: 404 rate peaks around 4 to 5 percent, ready endpoints for the nginx service repeatedly fall to zero, NGINX pod CPU sits at its limit and NGINX pod restarts climb to over a hundred." loading="lazy" />
+  <figcaption>Figure 5. Grafana during load test #1. As NGINX pod CPU hits its limit, NGINX pod restarts climb, ready endpoints fall to 0, and 404s peak at around 2–5% of all traffic. Illustrative, approximate data.</figcaption>
 </figure>
 
-<p>A 404 usually means the page doesn't exist, so it looked like a routing bug. But the pages existed and worked at normal traffic. The 404 wasn't coming from the application at all. It came from the Ingress-NGINX controller's default backend, which it serves when it has no ready pod to send a request to. The Kubernetes events confirmed it:</p>
+<p>A 404 usually means the page doesn't exist, so it looked like a routing bug. But the pages existed and worked at normal traffic. The 404 wasn't coming from the application at all. It came from the Ingress-NGINX controller's default backend, which it serves when it has no ready NGINX pod to send a request to. The Kubernetes events confirmed it:</p>
 
 <pre><code>$ kubectl get events -n web --sort-by=.lastTimestamp | tail -6
 LAST SEEN   TYPE      REASON      OBJECT                   MESSAGE
-14s         Warning   Unhealthy   pod/web-7d9f8c6b-x2kqp   Liveness probe failed: context deadline exceeded
-14s         Normal    Killing     pod/web-7d9f8c6b-x2kqp   Container nginx failed liveness probe, will be restarted
-11s         Warning   Unhealthy   pod/web-7d9f8c6b-m8tzr   Liveness probe failed: context deadline exceeded
-11s         Normal    Killing     pod/web-7d9f8c6b-m8tzr   Container nginx failed liveness probe, will be restarted
-6s          Warning   BackOff     pod/web-7d9f8c6b-q4wln   Back-off restarting failed container
+14s         Warning   Unhealthy   pod/nginx-7d9f8c6b-x2kqp   Liveness probe failed: context deadline exceeded
+14s         Normal    Killing     pod/nginx-7d9f8c6b-x2kqp   Container nginx failed liveness probe, will be restarted
+11s         Warning   Unhealthy   pod/nginx-7d9f8c6b-m8tzr   Liveness probe failed: context deadline exceeded
+11s         Normal    Killing     pod/nginx-7d9f8c6b-m8tzr   Container nginx failed liveness probe, will be restarted
+6s          Warning   BackOff     pod/nginx-7d9f8c6b-q4wln   Back-off restarting failed container
 
-$ kubectl get endpoints web -n web
-NAME   ENDPOINTS   AGE
-web    &lt;none&gt;      212d</code></pre>
+$ kubectl get endpoints nginx -n web
+NAME    ENDPOINTS   AGE
+nginx   &lt;none&gt;      212d</code></pre>
 
 <figure>
-  <img src="${img('failure-chain.png')}" alt="Failure chain: CPU and memory hit 100 percent, the probe misses its deadline, Kubernetes kills the container, the Service has zero ready endpoints, and Ingress-NGINX returns its default 404 for the affected routes. Restarted pods get the same load, which creates a crash loop." loading="lazy" />
-  <figcaption>Figure 6. How resource pressure becomes a 404. The probe restarted pods that were busy, not dead, which removed capacity exactly when it was needed most.</figcaption>
+  <img src="${img('failure-chain.png')}" alt="Failure chain: CPU and memory hit 100 percent, the probe misses its deadline, Kubernetes kills the container, the Service has zero ready endpoints, and Ingress-NGINX returns its default 404 for the affected routes. Restarted NGINX pods get the same load, which creates a crash loop." loading="lazy" />
+  <figcaption>Figure 6. How resource pressure becomes a 404. The probe restarted NGINX pods that were busy, not dead, which removed capacity exactly when it was needed most.</figcaption>
 </figure>
 
-<p>Once we knew the root cause, we fixed it and ran the same load test again. In the final run, the same 3× load passed with zero 404s, zero pod restarts and every endpoint ready the whole time.</p>
+<p>Once we knew the root cause, we fixed it and ran the same load test again. In the final run, the same 3× load passed with zero 404s, zero NGINX pod restarts and every endpoint ready the whole time.</p>
 
 <figure>
   <img src="${img('grafana-ingress-after.png')}" alt="Grafana dashboard for load test 4: the same request rate with 404s near zero, ready endpoints scaling from 24 to 36, CPU well under its limit and no restarts." loading="lazy" />
@@ -190,7 +190,7 @@ export const resultDayTraffic: LocalPost = {
     subtitle:
         'A big results event brought twice the traffic we had planned for. How production load testing, Grafana and Elastic APM found the issues early, and how the same playbook gave a zero-error Black Friday.',
     brief:
-        'A big results event went live and traffic hit 5 lakh+ real-time users, about twice the plan. Load testing production at 2–3× surfaced NGINX 404s from liveness restarts and RDS connection timeouts before the day, and the same playbook ran Black Friday with zero errors.',
+        'A big results event went live and traffic hit 5 lakh+ real-time users, about twice the plan. Load testing production at 2–3× surfaced 404s from NGINX pods restarting on liveness probes and RDS connection timeouts before the day, and the same playbook ran Black Friday with zero errors.',
     coverImage: img('request-flow.png'),
     publishedAt: '2026-12-15',
     readTime: 12,
