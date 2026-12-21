@@ -8,6 +8,7 @@
  * Order here is the order shown in the blog grid (newest first).
  */
 
+import { nfsToEfsDatasync } from './nfs-to-efs-datasync'
 import { resultDayTraffic } from './result-day-traffic'
 import { mysqlOpensearchCdc } from './mysql-opensearch-cdc'
 import { gcpAwsHaVpn } from './gcp-aws-ha-vpn'
@@ -22,6 +23,7 @@ import type { LocalPost } from './types'
 export type { LocalPost }
 
 export const localPosts: LocalPost[] = [
+    nfsToEfsDatasync, // 2026-12-21
     resultDayTraffic, // 2026-12-15
     mysqlOpensearchCdc, // 2026-12-07
     gcpAwsHaVpn, // 2026-11-24
